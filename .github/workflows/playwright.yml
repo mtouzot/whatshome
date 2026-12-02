@@ -69,7 +69,7 @@ jobs:
       with:
         limit-access-to-actor: true
     - name: Install uv
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       with:
         # Before upgrading uv version, make sure astral-sh/setup-uv knows its checksum.
         # See: https://github.com/astral-sh/setup-uv/issues/851#issuecomment-4282017837
@@ -79,6 +79,14 @@ jobs:
     - run: bun ci
       working-directory: frontend
     - run: bash scripts/generate-client.sh
+    - name: Check Playwright version matches Docker image
+      run: |
+        PKG=$(node -p "require('./frontend/package.json').devDependencies['@playwright/test']")
+        IMG=$(grep -oP 'playwright:v\K[0-9.]+' frontend/Dockerfile.playwright)
+        if [ "$PKG" != "$IMG" ]; then
+          echo "Mismatch: @playwright/test=$PKG vs image=$IMG"
+          exit 1
+        fi
     - run: docker compose build
     - run: docker compose down -v --remove-orphans
     - run: docker compose run --rm backend bash scripts/prestart.sh

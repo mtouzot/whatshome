@@ -31,7 +31,7 @@
     "@tanstack/react-query-devtools": "^5.108.4",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-router-devtools": "^1.167.4",
-    "@tanstack/react-table": "^9.3.1",
+    "@tanstack/react-table": "^8.21.3",
     "axios": "1.21.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -51,7 +51,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@hey-api/openapi-ts": "0.97.3",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tanstack/router-devtools": "^1.167.4",
     "@tanstack/router-plugin": "^1.169.0",
     "@types/node": "^26.6.7",
