@@ -79,6 +79,14 @@ jobs:
     - run: bun ci
       working-directory: frontend
     - run: bash scripts/generate-client.sh
+    - name: Check Playwright version matches Docker image
+      run: |
+        PKG=$(node -p "require('./frontend/package.json').devDependencies['@playwright/test']")
+        IMG=$(grep -oP 'playwright:v\K[0-9.]+' frontend/Dockerfile.playwright)
+        if [ "$PKG" != "$IMG" ]; then
+          echo "Mismatch: @playwright/test=$PKG vs image=$IMG"
+          exit 1
+        fi
     - run: docker compose build
     - run: docker compose down -v --remove-orphans
     - run: docker compose run --rm backend bash scripts/prestart.sh
